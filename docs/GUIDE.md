@@ -93,7 +93,7 @@ C:\projects\alfa\
   .onec\           служебная папка скилла: индекс, настройка тестовой базы, профили, резервные копии
   build\           результаты сборок и проверок (создаётся при запуске)
   cf\              выгрузка конфигурации — можно удалять и выгружать заново
-  ext\<Имя>\       выгрузки расширений
+  cfe\<Имя>\       выгрузки расширений, каждое в своей папке
   epf\<Имя>\       внешние обработки, каждая в своей папке
   erf\<Имя>\       внешние отчёты, каждый в своей папке
 ```
@@ -111,7 +111,7 @@ C:\projects\alfa\
 
 ```
 1cv8 DESIGNER /S <сервер>\<база> /N <пользователь> /P <пароль> /DumpConfigToFiles C:\projects\alfa\cf -Format Hierarchical
-1cv8 DESIGNER ... /DumpConfigToFiles C:\projects\alfa\ext\<Имя> -Extension <Имя> -Format Hierarchical
+1cv8 DESIGNER ... /DumpConfigToFiles C:\projects\alfa\cfe\<Имя> -Extension <Имя> -Format Hierarchical
 1cv8 DESIGNER ... /DumpExternalDataProcessorOrReportToFiles C:\projects\alfa\epf\<Имя>\<Имя>.xml <файл.epf> -Format Hierarchical
 1cv8 DESIGNER ... /DumpExternalDataProcessorOrReportToFiles C:\projects\alfa\erf\<Имя>\<Имя>.xml <файл.erf> -Format Hierarchical
 ```
@@ -124,9 +124,9 @@ C:\projects\alfa\
    вписать факты: сборка платформы, режим совместимости, базы для проверки, расширения,
    префиксы имён (`adm_`, `uzb_` …). Агенту не придётся каждый раз это выяснять.
 2. Открыть Claude Code в `C:\projects\alfa` и написать:
-   > Построй индекс и подключи ext, epf и erf.
+   > Построй индекс и подключи cfe, epf и erf.
 
-   Агент выполнит `onec_index.py build --with ext --with epf --with erf`. Крупная конфигурация
+   Агент выполнит `onec_index.py build --with cfe --with epf --with erf`. Крупная конфигурация
    (≈8 тыс. объектов) — около 40 секунд. Подключённые папки запоминаются.
 
 ## 6. Каждый день
@@ -134,7 +134,7 @@ C:\projects\alfa\
 - После перевыгрузки ничего делать не нужно: перед поиском агент запускает сборку индекса,
   она разбирает только изменённые объекты (у которых поменялась лишь дата файла — нет).
   Если агент этого не сделал, скажите «обнови индекс».
-- Новое расширение или обработка в `ext\`, `epf\`, `erf\` подхватятся при следующей сборке.
+- Новое расширение или обработка в `cfe\`, `epf\`, `erf\` подхватятся при следующей сборке.
 - Где лежит индекс: «где индекс?» — агент выполнит `onec_index.py where`.
 
 ### Что можно спросить
